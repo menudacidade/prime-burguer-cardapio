@@ -1,0 +1,5 @@
+# imagens da primeira versão, não usadas pela página atual
+img/*.jpg
+!img/avatar.jpg
+!img/banner.jpg
+!img/logo.jpg
