@@ -161,6 +161,20 @@ textarea::placeholder,.f::placeholder{color:#7f6f65}
 .toast span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 
+.addons{padding:6px 16px 4px}
+.addons h5{margin:4px 0 2px;font-size:17px;font-weight:800;letter-spacing:-.02em}
+.addons p{margin:0 0 10px;color:var(--mute);font-size:13px}
+.arow{display:flex;gap:10px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}
+.arow::-webkit-scrollbar{display:none}
+.ad{flex:none;width:118px;padding:12px 10px 10px;border-radius:20px;background:rgba(247,183,51,.07);border:1px solid rgba(247,183,51,.18);display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+.ad svg.cd{width:34px;height:34px;color:var(--gold)}
+.ad b{font-size:14px;line-height:1.15}
+.ad span{color:var(--gold);font-weight:700;font-size:13px}
+.ad .step{margin-top:4px}.ad .step button{width:34px;height:36px;font-size:18px}.ad .step b{min-width:16px;font-size:15px}
+.ad .addb{margin-top:4px;min-height:36px;padding:0 14px;border-radius:99px;background:var(--red);font-weight:700;font-size:14px}
+.ci .im svg{position:absolute;inset:22%;width:56%;height:56%;color:var(--gold)}
+.warn{margin:4px 16px 8px;padding:12px 14px;border-radius:16px;background:rgba(247,183,51,.1);border:1px solid rgba(247,183,51,.25);font-size:14px;color:#f3dca9}
+.btn:disabled{opacity:.45;box-shadow:none;cursor:default}
 /* desempenho no celular */
 .badge,.qb{z-index:2}
 body::before{position:absolute;inset:0 0 auto;height:70vh}
@@ -236,7 +250,7 @@ body::before{position:absolute;inset:0 0 auto;height:70vh}
       <h3 id="cmTitle">Carrinho</h3>
       <button class="x" data-close aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
     </div>
-    <div class="sc" id="stepCart"><div class="list" id="cartList"></div><div class="list"><button class="clear" id="clearCart">Esvaziar carrinho</button></div></div>
+    <div class="sc" id="stepCart"><div class="list" id="cartList"></div><div id="addons"></div><div class="list"><button class="clear" id="clearCart">Esvaziar carrinho</button></div></div>
     <div class="sc hide" id="stepForm">
       <form class="form" id="form" novalidate>
         <label class="grp"><span class="lb" style="margin:0">Seu nome</span><input class="f" id="fName" autocomplete="name" placeholder="Como podemos te chamar?"></label>
@@ -289,7 +303,13 @@ const P = [
   {id:'guarana-lata', cat:'refri', name:'Guaraná lata', price:6, img:'guarana-lata', desc:'Guaraná Antarctica 350 ml.'},
   {id:'guarana-2l', cat:'refri', name:'Guaraná 2 L', price:12, img:'guarana-2l', desc:'Guaraná Antarctica 2 litros.'},
   {id:'brahma', cat:'cervejas', name:'Brahma lata', price:6, img:'brahma', desc:'Brahma Chopp 350 ml. Venda para +18.'},
-  {id:'skol', cat:'cervejas', name:'Skol lata', price:5, img:'skol', desc:'Skol Pilsen 350 ml. Venda para +18.'}
+  {id:'skol', cat:'cervejas', name:'Skol lata', price:5, img:'skol', desc:'Skol Pilsen 350 ml. Venda para +18.'},
+  /* doces: só como complemento no carrinho, não aparecem no cardápio */
+  {id:'doce-gibi', cat:'doces', addon:true, name:'Gibi', price:1, desc:'Doce'},
+  {id:'doce-pacoca', cat:'doces', addon:true, name:'Paçoquinha', price:1, desc:'Doce'},
+  {id:'doce-tobel', cat:'doces', addon:true, name:'Tobel', price:2, desc:'Doce'},
+  {id:'doce-suspiro', cat:'doces', addon:true, name:'Suspiro', price:2, desc:'Doce'},
+  {id:'doce-variado', cat:'doces', addon:true, name:'Doce variado', price:2, desc:'Pergunte os sabores'}
 ];
 const byId = Object.fromEntries(P.map(p => [p.id, p]));
 const $ = s => document.querySelector(s);
@@ -298,6 +318,9 @@ const brl = n => n.toLocaleString('pt-BR', {style:'currency', currency:'BRL'});
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money = n => '<small>R$</small>' + n.toFixed(2).replace('.', ',');
 const PLUS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
+const CANDY = '<svg class="cd" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="7" y="8" width="10" height="8" rx="4"/><path d="M7 12 3 9v6l4-3ZM17 12l4-3v6l-4-3Z"/></svg>';
+const pic = p => p.img ? `<img src="${src(p.img)}" alt="">` : CANDY;
+const hasMain = () => cart.some(i => !byId[i.id].addon);
 const TRASH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>';
 
 let cart = [];
@@ -442,10 +465,20 @@ function renderCart() {
   if (!cart.length) { closeOv($('#cm')); return; }
   $('#cartList').innerHTML = cart.map((i, k) => {
     const p = byId[i.id], extra = [i.opt, i.obs && 'Obs: ' + i.obs].filter(Boolean).map(esc).join(' · ');
-    return `<div class="ci"><span class="im"><img src="${src(p.img)}" alt=""></span>
+    return `<div class="ci"><span class="im">${pic(p)}</span>
       <div><h4>${esc(p.name)}</h4>${extra ? `<small>${extra}</small>` : ''}<span class="p">${brl(p.price * i.qty)}</span></div>
       <div class="step"><button data-k="${k}" data-d="-1" aria-label="Diminuir">${i.qty > 1 ? '−' : TRASH}</button><b>${i.qty}</b><button data-k="${k}" data-d="1" aria-label="Aumentar">+</button></div></div>`;
   }).join('');
+  const main = hasMain();
+  $('#addons').innerHTML = main
+    ? `<div class="addons"><h5>Que tal um docinho?</h5><p>Complemento para o seu pedido</p><div class="arow">${P.filter(p => p.addon).map(p => {
+        const q = qtyOf(p.id);
+        return `<div class="ad">${CANDY}<b>${esc(p.name)}</b><span>${brl(p.price)}</span>${q
+          ? `<div class="step"><button data-ad="${p.id}" data-d="-1" aria-label="Tirar ${esc(p.name)}">−</button><b>${q}</b><button data-ad="${p.id}" data-d="1" aria-label="Mais ${esc(p.name)}">+</button></div>`
+          : `<button class="addb" data-ad="${p.id}" data-d="1">Adicionar</button>`}</div>`;
+      }).join('')}</div></div>`
+    : `<p class="warn">Os doces são complemento do pedido. Adicione um lanche, salgado, espetinho ou bebida para finalizar.</p>`;
+  $('#toForm').disabled = !main;
   const deliv = order.mode === 'Entrega';
   $('#sum').innerHTML = `<div><span>Subtotal · ${count()} ${count() > 1 ? 'itens' : 'item'}</span><span>${brl(total())}</span></div>
     <div><span>${deliv ? 'Entrega' : 'Retirada'}</span><span>${deliv ? 'taxa a combinar' : 'grátis'}</span></div>
@@ -458,6 +491,12 @@ $('#cartList').addEventListener('click', e => {
   if (cart[k].qty <= 0) cart.splice(k, 1);
   save(); update();
 });
+$('#addons').addEventListener('click', e => {
+  const b = e.target.closest('button[data-ad]'); if (!b) return;
+  const id = b.dataset.ad, d = +b.dataset.d, i = cart.find(x => x.id === id);
+  if (d > 0) addToCart(id, 1, null, ''); else if (i) { i.qty--; if (i.qty <= 0) cart.splice(cart.indexOf(i), 1); }
+  save(); update(d > 0);
+});
 $('#clearCart').onclick = () => { cart = []; save(); update(); };
 function showStep(form) {
   $('#stepCart').classList.toggle('hide', form); $('#stepForm').classList.toggle('hide', !form);
@@ -467,7 +506,7 @@ function showStep(form) {
 }
 const openCart = () => { if (!cart.length) { $('#toast span').textContent = 'Seu carrinho está vazio'; $('#toastImg').src = src('x-salada'); $('#toast').classList.add('show'); clearTimeout(tt); tt = setTimeout(() => $('#toast').classList.remove('show'), 1800); return; } showStep(false); renderCart(); openOv($('#cm')); };
 $('#dockBtn').onclick = openCart; $('#topCart').onclick = openCart;
-$('#toForm').onclick = () => { showStep(true); $('#stepForm').scrollTop = 0; };
+$('#toForm').onclick = () => { if (!hasMain()) return; showStep(true); $('#stepForm').scrollTop = 0; };
 $('#cmBack').onclick = () => showStep(false);
 
 /* formulário */
@@ -494,11 +533,14 @@ $('#form').addEventListener('input', e => {
 $('#form').addEventListener('submit', e => e.preventDefault());
 function buildMsg() {
   const L = ['*🍔 NOVO PEDIDO — PRIME BURGUER*', ''];
-  cart.forEach(i => {
+  const line = i => {
     const p = byId[i.id];
     L.push(`▪️ ${i.qty}x ${p.name}${i.opt ? ' (' + i.opt + ')' : ''} — ${brl(p.price * i.qty)}`);
     if (i.obs) L.push(`   _Obs: ${i.obs}_`);
-  });
+  };
+  cart.filter(i => !byId[i.id].addon).forEach(line);
+  const doces = cart.filter(i => byId[i.id].addon);
+  if (doces.length) { L.push('', '🍬 *Doces (complemento):*'); doces.forEach(line); }
   L.push('', `*Total: ${brl(total())}*`, '', `👤 *Nome:* ${v('fName') || '—'}`);
   if (order.mode === 'Entrega') {
     L.push('🛵 *Entrega*', `📍 ${[v('fStreet'), v('fNum')].filter(Boolean).join(', ') || '—'}${v('fHood') ? ' — ' + v('fHood') : ''}`);
@@ -510,6 +552,7 @@ function buildMsg() {
   $('#send').href = `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`;
 }
 $('#send').addEventListener('click', e => {
+  if (!hasMain()) { e.preventDefault(); showStep(false); return; }
   const need = ['fName'].concat(order.mode === 'Entrega' ? ['fStreet','fNum','fHood'] : []);
   const bad = need.filter(id => !v(id));
   bad.forEach(id => $('#' + id).classList.add('err'));
