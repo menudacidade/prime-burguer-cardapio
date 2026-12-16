@@ -62,7 +62,7 @@ section{padding-top:30px}
 .card:hover{transform:translateY(-4px)}
 .card:active{transform:scale(.98)}
 .card .ph{position:relative;flex:1;min-height:0;display:grid;place-items:center;margin:0 -4px}
-.card .ph::before{content:"";position:absolute;width:70%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(247,140,51,.22),transparent 68%)}
+.card .ph::before{content:"";position:absolute;width:70%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(247,140,51,.3),rgba(226,37,44,.08) 45%,transparent 70%)}
 .card .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 12px 14px rgba(0,0,0,.55));transition:transform .4s cubic-bezier(.2,.8,.2,1)}
 .card:hover .ph img{transform:scale(1.06) rotate(-2deg)}
 .card h3{margin:6px 0 0;font-size:16px;font-weight:700;letter-spacing:-.02em;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -162,6 +162,7 @@ textarea::placeholder,.f::placeholder{color:#7f6f65}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 
 /* desempenho no celular */
+.badge,.qb{z-index:2}
 body::before{position:absolute;inset:0 0 auto;height:70vh}
 .icb,.rail,.dock button,.toast,.sheet{backdrop-filter:none;-webkit-backdrop-filter:none}
 .rail{background:rgba(26,20,17,.97)}
@@ -201,7 +202,7 @@ body::before{position:absolute;inset:0 0 auto;height:70vh}
 <nav class="cats wrap" aria-label="Categorias"><div class="rail" id="rail"></div></nav>
 
 <main class="wrap" id="menu"></main>
-<p class="note wrap">Fotos dos lanches meramente ilustrativas.</p>
+<p class="note wrap">Fotos dos nossos lanches.</p>
 
 <footer><div class="wrap"><span>© Prime Burguer</span><a href="https://wa.me/5542999067042" target="_blank" rel="noopener">WhatsApp (42) 99906-7042</a></div></footer>
 
@@ -265,22 +266,22 @@ body::before{position:absolute;inset:0 0 auto;height:70vh}
 {
 const WA = '5542999067042';
 const CATS = [
-  {id:'hamburgueres', name:'Lanches', title:'Hambúrgueres', sub:'Artesanais, feitos na hora', img:'b2'},
-  {id:'salgados', name:'Salgados', title:'Salgados', sub:'Fritos na hora', img:'salgados'},
+  {id:'hamburgueres', name:'Lanches', title:'Hambúrgueres', sub:'Artesanais, feitos na hora', img:'x-salada'},
+  {id:'salgados', name:'Salgados', title:'Salgados', sub:'Fritos na hora', img:'salg-aberto'},
   {id:'espetinhos', name:'Espetinhos', title:'Espetinhos', sub:'Direto da brasa', img:'espetinho'},
   {id:'refri', name:'Refri', title:'Refrigerantes', sub:'Bem gelados', img:'coca-lata'},
   {id:'cervejas', name:'Cervejas', title:'Cervejas', sub:'Trincando · +18', img:'brahma'}
 ];
 const P = [
-  {id:'x-burguer', cat:'hamburgueres', name:'X-Burguer', price:15, img:'b4', desc:'Pão brioche, hambúrguer artesanal, queijo e maionese da casa.'},
-  {id:'x-salada', cat:'hamburgueres', name:'X-Salada', price:17, img:'b2', desc:'Hambúrguer artesanal, queijo, alface, tomate e maionese.'},
-  {id:'x-bacon', cat:'hamburgueres', name:'X-Bacon', price:22, img:'bacon', tag:'Mais pedido', desc:'Hambúrguer artesanal, cheddar, bacon crocante e salada.'},
-  {id:'x-calabresa', cat:'hamburgueres', name:'X-Calabresa', price:22, img:'b1', desc:'Hambúrguer artesanal, calabresa acebolada, queijo e salada.'},
-  {id:'x-frango', cat:'hamburgueres', name:'X-Frango', price:22, img:'b4', desc:'Frango desfiado temperado, queijo, alface, tomate e maionese.'},
-  {id:'x-alcatra', cat:'hamburgueres', name:'X-Alcatra', price:35, img:'b3', tag:'Premium', desc:'Tiras de alcatra grelhada, queijo, cebola, salada e molho especial.'},
-  {id:'x-egg', cat:'hamburgueres', name:'X-Egg', price:22, img:'b2', desc:'Hambúrguer artesanal, ovo na chapa, queijo, salada e maionese.'},
-  {id:'x-tudo', cat:'hamburgueres', name:'X-Tudo', price:45, img:'b3', tag:'Completão', desc:'Hambúrguer, bacon, calabresa, frango, ovo, presunto, queijo e salada.'},
-  {id:'salgado', cat:'salgados', name:'Salgado frito', price:7, img:'salgados', desc:'Sequinho e crocante, frito na hora.', opts:['Coxinha de frango','Risoles','Kibe','Bolinha de queijo']},
+  {id:'x-burguer', cat:'hamburgueres', name:'X-Burguer', price:15, img:'x-burguer', desc:'Pão brioche, hambúrguer artesanal, queijo e maionese da casa.'},
+  {id:'x-salada', cat:'hamburgueres', name:'X-Salada', price:17, img:'x-salada', desc:'Hambúrguer artesanal, queijo, alface, tomate e maionese.'},
+  {id:'x-bacon', cat:'hamburgueres', name:'X-Bacon', price:22, img:'x-bacon', tag:'Mais pedido', desc:'Hambúrguer artesanal, cheddar, bacon crocante e salada.'},
+  {id:'x-calabresa', cat:'hamburgueres', name:'X-Calabresa', price:22, img:'x-burguer', desc:'Hambúrguer artesanal, calabresa acebolada, queijo e salada.'},
+  {id:'x-frango', cat:'hamburgueres', name:'X-Frango', price:22, img:'x-salada', desc:'Frango desfiado temperado, queijo, alface, tomate e maionese.'},
+  {id:'x-alcatra', cat:'hamburgueres', name:'X-Alcatra', price:35, img:'x-tudo', tag:'Premium', desc:'Tiras de alcatra grelhada, queijo, cebola, salada e molho especial.'},
+  {id:'x-egg', cat:'hamburgueres', name:'X-Egg', price:22, img:'x-egg', desc:'Hambúrguer artesanal, ovo na chapa, queijo, salada e maionese.'},
+  {id:'x-tudo', cat:'hamburgueres', name:'X-Tudo', price:45, img:'x-tudo', tag:'Completão', desc:'Hambúrguer, bacon, calabresa, frango, ovo, presunto, queijo e salada.'},
+  {id:'salgado', cat:'salgados', name:'Salgado frito', price:7, img:'salg-aberto', desc:'Sequinho e crocante, frito na hora.', opts:['Coxinha de frango','Risoles','Kibe','Bolinha de queijo']},
   {id:'espetinho', cat:'espetinhos', name:'Espetinho', price:6, img:'espetinho', desc:'Assado na brasa, servido com farofa.', opts:['Carne','Frango','Linguiça','Coração']},
   {id:'coca-lata', cat:'refri', name:'Coca-Cola lata', price:6, img:'coca-lata', desc:'Lata 350 ml, bem gelada.'},
   {id:'coca-600', cat:'refri', name:'Coca-Cola 600 ml', price:8, img:'coca-600', desc:'Garrafa 600 ml, bem gelada.'},
@@ -464,7 +465,7 @@ function showStep(form) {
   $('#cmTitle').textContent = form ? 'Finalizar pedido' : 'Carrinho';
   if (form) buildMsg();
 }
-const openCart = () => { if (!cart.length) { $('#toast span').textContent = 'Seu carrinho está vazio'; $('#toastImg').src = src('b2'); $('#toast').classList.add('show'); clearTimeout(tt); tt = setTimeout(() => $('#toast').classList.remove('show'), 1800); return; } showStep(false); renderCart(); openOv($('#cm')); };
+const openCart = () => { if (!cart.length) { $('#toast span').textContent = 'Seu carrinho está vazio'; $('#toastImg').src = src('x-salada'); $('#toast').classList.add('show'); clearTimeout(tt); tt = setTimeout(() => $('#toast').classList.remove('show'), 1800); return; } showStep(false); renderCart(); openOv($('#cm')); };
 $('#dockBtn').onclick = openCart; $('#topCart').onclick = openCart;
 $('#toForm').onclick = () => { showStep(true); $('#stepForm').scrollTop = 0; };
 $('#cmBack').onclick = () => showStep(false);
