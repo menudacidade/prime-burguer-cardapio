@@ -63,13 +63,13 @@ window.CARDAPIO = {
     {id:'salgado',   cat:'salgados',   name:'Salgado frito', price:7, img:'salg-aberto', desc:'Sequinho e crocante, frito na hora.', optsTitle:'Sabor', opts:['Coxinha de frango','Risoles','Kibe','Bolinha de queijo']},
     {id:'espetinho', cat:'espetinhos', name:'Espetinho',     price:6, img:'espetinho',   desc:'Assado na brasa, servido com farofa.', optsTitle:'Sabor', opts:['Carne','Frango','Linguiça','Coração']},
 
-    {id:'coca-lata',    cat:'refri', name:'Coca-Cola lata',   price:6,  img:'coca-lata',    desc:'Lata 350 ml, bem gelada.'},
+    {id:'coca-lata',    cat:'refri', name:'Coca-Cola lata',   price:5,  img:'coca-lata',    desc:'Lata 350 ml, bem gelada.'},
     {id:'coca-600',     cat:'refri', name:'Coca-Cola 600 ml', price:8,  img:'coca-600',     desc:'Garrafa 600 ml, bem gelada.'},
-    {id:'coca-2l',      cat:'refri', name:'Coca-Cola 2 L',    price:14, img:'coca-2l',      tag:'Pra galera', desc:'Garrafa 2 litros para dividir.'},
-    {id:'guarana-lata', cat:'refri', name:'Guaraná lata',     price:6,  img:'guarana-lata', desc:'Guaraná Antarctica 350 ml.'},
-    {id:'guarana-2l',   cat:'refri', name:'Guaraná 2 L',      price:12, img:'guarana-2l',   desc:'Guaraná Antarctica 2 litros.'},
+    {id:'coca-2l',      cat:'refri', name:'Coca-Cola 2 L',    price:15, img:'coca-2l',      tag:'Pra galera', desc:'Garrafa 2 litros para dividir.'},
+    {id:'guarana-lata', cat:'refri', name:'Guaraná lata',     price:5,  img:'guarana-lata', desc:'Guaraná Antarctica 350 ml.'},
+    {id:'guarana-2l',   cat:'refri', name:'Guaraná 2 L',      price:15, img:'guarana-2l',   desc:'Guaraná Antarctica 2 litros.'},
 
-    {id:'brahma', cat:'cervejas', name:'Brahma lata', price:6, img:'brahma', desc:'Brahma Chopp 350 ml. Venda para +18.'},
+    {id:'brahma', cat:'cervejas', name:'Brahma lata', price:5, img:'brahma', desc:'Brahma Chopp 350 ml. Venda para +18.'},
     {id:'skol',   cat:'cervejas', name:'Skol lata',   price:5, img:'skol',   desc:'Skol Pilsen 350 ml. Venda para +18.'},
 
     /* Doces: só como complemento no carrinho (não dá para pedir só doce) */
