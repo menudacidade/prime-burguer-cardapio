@@ -20,7 +20,7 @@
   --bg:#0b0a09;--s1:#151311;--s2:#1d1a17;--s3:#28241f;--s4:#332e28;
   --sep:rgba(255,255,255,.08);--fill:rgba(255,255,255,.06);
   --ink:#f6f3ef;--ink2:rgba(246,243,239,.66);--ink3:rgba(246,243,239,.42);
-  --brand:#e2252c;--brand-2:#c81d23;--gold:#f2b544;--green:#25d366;--green-2:#1ebe5b;--danger:#ff5b52;
+  --brand:#e2252c;--brand-2:#c81d23;--price:#ff4d52;--gold:#f2b544;--green:#25d366;--green-2:#1ebe5b;--danger:#ff5b52;
   --r-sm:12px;--r-md:16px;--r-lg:22px;--r-xl:28px;
   --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display",Inter,"Segoe UI",Roboto,system-ui,sans-serif;
   --ease:cubic-bezier(.32,.72,0,1);
@@ -104,10 +104,10 @@ main{padding-bottom:28px}
 .bd h3{margin:0;font-size:15px;line-height:1.25;font-weight:600;letter-spacing:-.015em}
 .bd p{margin:3px 0 10px;color:var(--ink3);font-size:12.5px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .ft{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px}
-.pr{font-size:16px;font-weight:600;letter-spacing:-.02em;white-space:nowrap}
+.pr{color:var(--price);font-size:16px;font-weight:700;letter-spacing:-.02em;white-space:nowrap}
 .pr s{display:block;font-size:12px;font-weight:500;color:var(--ink3)}
-.add{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:#0b0a09;transition:transform .18s var(--ease)}
-.add:active{transform:scale(.88)}
+.add{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--brand);color:#fff;box-shadow:0 6px 14px -6px rgba(226,37,44,.7);transition:transform .18s var(--ease),background .2s}
+.add:active{transform:scale(.88);background:var(--brand-2)}
 .add svg{width:16px;height:16px}
 .card.off{opacity:.5}.soldout{font-size:12px;font-weight:600;color:var(--ink3)}
 @media(hover:hover) and (pointer:fine){.card:hover{background:var(--s2)}.card:hover .ph img{transform:scale(1.05)}}
@@ -194,7 +194,7 @@ body.has footer{padding-bottom:calc(108px + var(--sb))}
 .pm-x{position:absolute;z-index:6;top:14px;right:14px;background:var(--s3);color:var(--ink)}
 .pinfo{padding:6px 20px 4px}
 .pinfo h2{margin:0;font-size:26px;line-height:1.15;font-weight:700;letter-spacing:-.025em}
-.pinfo .pp{margin-top:6px;font-size:18px;font-weight:600;letter-spacing:-.02em}
+.pinfo .pp{margin-top:6px;color:var(--price);font-size:18px;font-weight:700;letter-spacing:-.02em}
 .pinfo .pp s{margin-left:8px;font-size:14px;font-weight:500;color:var(--ink3)}
 .pinfo p{margin:8px 0 0;color:var(--ink2);font-size:15px;line-height:1.45}
 .grp{padding:18px 16px 0}
@@ -232,7 +232,7 @@ body.has footer{padding-bottom:calc(108px + var(--sb))}
 .tx{flex:1;display:flex;flex-direction:column;gap:2px}
 .tx b{font-size:15px;font-weight:600;line-height:1.25}
 .tx small{color:var(--ink3);font-size:13px;line-height:1.3}
-.tx .lp{font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
+.tx .lp{color:var(--price);font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
 .tx .ed{color:var(--ink3);font-size:12.5px;font-weight:500}
 .up{padding:22px 0 0}
 .up .grp-h{margin:0 20px 10px}
@@ -241,10 +241,10 @@ body.has footer{padding-bottom:calc(108px + var(--sb))}
 .mc{flex:0 0 128px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 10px 12px;border-radius:var(--r-md);background:var(--s2);text-align:center;scroll-snap-align:start}
 .mc .th{width:100%;height:76px;border-radius:12px;margin-bottom:4px}
 .mc b{font-size:13.5px;font-weight:600;line-height:1.2;min-height:2.4em;display:flex;align-items:center}
-.mc span{font-size:13.5px;font-weight:600;font-variant-numeric:tabular-nums}
+.mc span{color:var(--price);font-size:13.5px;font-weight:700;font-variant-numeric:tabular-nums}
 .mc span i{font-style:normal;font-weight:500;color:var(--ink3);font-size:11.5px}
 .mc small{color:var(--ink3);font-size:11px;line-height:1.2}
-.mc .mb{margin-top:6px;height:34px;padding:0 16px;border-radius:99px;background:var(--ink);color:#0b0a09;font-size:14px;font-weight:600;display:flex;align-items:center;gap:6px}
+.mc .mb{margin-top:6px;height:34px;padding:0 16px;border-radius:99px;background:var(--brand);color:#fff;font-size:14px;font-weight:600;display:flex;align-items:center;gap:6px}
 .mc .mb svg{width:13px;height:13px}
 .mc .stp.sm{margin-top:6px}
 .warn{margin:18px 16px 0;padding:12px 14px;border-radius:var(--r-md);background:rgba(242,181,68,.1);color:#f5cf86;font-size:13.5px;line-height:1.4}
