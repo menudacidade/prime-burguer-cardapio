@@ -112,11 +112,14 @@ main{padding-bottom:28px}
 .card.off{opacity:.5}.soldout{font-size:12px;font-weight:600;color:var(--ink3)}
 @media(hover:hover) and (pointer:fine){.card:hover{background:var(--s2)}.card:hover .ph img{transform:scale(1.05)}}
 /* mais pedidos */
-.hs{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:0 16px 4px;scrollbar-width:none;scroll-padding:0 16px}
+.hs{display:flex;gap:10px;overflow-x:auto;margin:0 -16px;padding:0 16px 4px;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
 .hs::-webkit-scrollbar{display:none}
-.hs .card{flex:0 0 min(64vw,250px);scroll-snap-align:start}
-.hs .ph{aspect-ratio:1/.78}
-@media(min-width:960px){.hs{margin:0;padding:0 0 4px}}
+.hs .card{flex:0 0 min(37vw,158px)}
+.hs .ph{aspect-ratio:1/.8}
+.hs .bd h3{font-size:14.5px}.hs .bd p{font-size:12px;-webkit-line-clamp:1;line-clamp:1}
+.hs .pr{font-size:14.5px}
+.hs .tag{font-size:10.5px;padding:3px 7px}
+@media(min-width:960px){.hs{margin:0;padding:0 0 4px}.hs .card{flex-basis:190px}}
 /* busca */
 .empty{padding:44px 20px;text-align:center;color:var(--ink2)}
 .empty svg{width:40px;height:40px;margin:0 auto 12px;color:var(--ink3)}
@@ -580,6 +583,7 @@ function renderMenu() {
   $('#menu').innerHTML = (pop.length ? `<section class="sec" id="destaques" aria-labelledby="h-dest"><div class="sh"><h2 id="h-dest">Mais pedidos</h2><span>Os favoritos da casa</span></div><div class="hs">${pop.map(cardHTML).join('')}</div></section>` : '')
     + CATS.map(c => { const items = menuItems.filter(p => p.cat === c.id); return items.length ? `<section class="sec" id="${c.id}" data-cat aria-labelledby="h-${c.id}"><div class="sh"><h2 id="h-${c.id}">${esc(c.title)}</h2><span>${esc(c.sub || '')}</span></div><div class="grid">${items.map(cardHTML).join('')}</div></section>` : ''; }).join('');
   $$('#menu [data-cat]').forEach(s => spy.observe(s));
+  carousel($('#destaques .hs'));
 }
 $('#rail').innerHTML = CATS.filter(c => menuItems.some(p => p.cat === c.id)).map(c => `<button class="chip" data-c="${c.id}"><i><img src="${chipSrc(c.img)}" alt="" width="56" height="56" decoding="async" onerror="this.onerror=null;this.src=this.src.replace(/\/[tc]\//,'/')"></i>${esc(c.name)}</button>`).join('');
 let lockSpy = 0, curCat = null;
@@ -934,6 +938,57 @@ function openInfo() {
 }
 $('#infoTop').onclick = openInfo;
 
+
+/* ---------- carrossel contínuo (Mais pedidos) ---------- */
+function carousel(row) {
+  if (!row) return;
+  const orig = [...row.children]; if (orig.length < 2) return;
+  const gap = () => parseFloat(getComputedStyle(row).columnGap) || 0;
+  const setW = () => orig.reduce((w, c) => w + c.offsetWidth + gap(), 0);
+  // cópias para o giro não ter fim (o cliente pode tocar nelas normalmente)
+  const fill = () => {
+    $$('.clone', row).forEach(c => row.removeChild(c));
+    const W = setW(); if (!W) return;
+    for (let w = W; w < W * 2 + row.clientWidth; w += W) orig.forEach(c => {
+      const k = c.cloneNode(true); k.classList.add('clone'); k.setAttribute('aria-hidden', 'true'); k.tabIndex = -1;
+      $$('button', k).forEach(b => b.tabIndex = -1); row.appendChild(k);
+    });
+  };
+  fill();
+  const SPEED = 28; // px por segundo
+  let pos = row.scrollLeft, hold = false, last = 0, quiet = 0, on = false, raf = 0;
+  const tick = t => {
+    raf = 0;
+    const dt = last ? Math.min(t - last, 64) / 1000 : 0; last = t;
+    const W = setW();
+    const busy = hold || performance.now() < quiet || document.body.classList.contains('lock') || document.hidden;
+    if (busy) pos = row.scrollLeft;
+    else { pos += SPEED * dt; if (pos >= W) pos -= W; row.scrollLeft = pos; }
+    if (on) raf = requestAnimationFrame(tick);
+  };
+  const start = () => { if (!raf && !reduced()) { last = 0; raf = requestAnimationFrame(tick); } };
+  const stop = () => { if (raf) cancelAnimationFrame(raf); raf = 0; };
+  const grab = () => { hold = true; };
+  const release = () => { hold = false; quiet = performance.now() + 900; };
+  // segurou: para. soltou: volta a deslizar sozinho
+  row.addEventListener('touchstart', grab, {passive:true});
+  row.addEventListener('touchend', release, {passive:true});
+  row.addEventListener('touchcancel', release, {passive:true});
+  row.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') grab(); });
+  row.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') release(); });
+  row.addEventListener('focusin', e => { if (e.target.matches(':focus-visible')) grab(); });
+  row.addEventListener('focusout', () => { if (!row.matches(':hover')) release(); });
+  row.addEventListener('scroll', () => {
+    if (Math.abs(row.scrollLeft - pos) <= 2) return;
+    quiet = Math.max(quiet, performance.now() + 900);
+    const W = setW();
+    if (W && row.scrollLeft >= W) row.scrollLeft -= W;
+    else if (W && row.scrollLeft < 1) row.scrollLeft += W;
+    pos = row.scrollLeft;
+  }, {passive:true});
+  new IntersectionObserver(([e]) => { on = e.isIntersecting; on ? start() : stop(); }).observe(row);
+  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(fill, 200); });
+}
 /* ---------- início ---------- */
 if ('serviceWorker' in navigator && location.protocol === 'https:') addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 seg('#segMode', 'mode', modes, {Entrega:I.bike, Retirada:I.store});

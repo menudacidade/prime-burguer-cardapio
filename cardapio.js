@@ -73,8 +73,8 @@ window.CARDAPIO = {
     {id:'skol',   cat:'cervejas', name:'Skol lata',   price:5, img:'skol',   desc:'Skol Pilsen 350 ml. Venda para +18.'},
 
     /* Doces: só como complemento no carrinho (não dá para pedir só doce) */
-    {id:'doce-gibi',    cat:'doces', addon:true, name:'Doce de amendoim (Gibi)', price:1, img:'doce-gibi',    desc:'Doce de amendoim'},
-    {id:'doce-pacoca',  cat:'doces', addon:true, name:'Paçoquinha',              price:1, img:'doce-pacoca',  desc:'Doce de amendoim'},
+    {id:'doce-gibi',    cat:'doces', addon:true, name:'Doce de amendoim (Gibi)', price:2, img:'doce-gibi',    desc:'Doce de amendoim'},
+    {id:'doce-pacoca',  cat:'doces', addon:true, name:'Paçoquinha',              price:2, img:'doce-pacoca',  desc:'Doce de amendoim'},
     {id:'doce-topbel',  cat:'doces', addon:true, name:'Top Bel',                 price:2, img:'doce-topbel',  unit:'Valor por unidade', desc:'Marshmallow com chocolate'},
     {id:'doce-suspiro', cat:'doces', addon:true, name:'Suspiro',                 price:2, img:'doce-suspiro', desc:'Doce'},
     {id:'doce-variado', cat:'doces', addon:true, name:'Doce variado',            price:2, desc:'Pergunte os sabores'}
