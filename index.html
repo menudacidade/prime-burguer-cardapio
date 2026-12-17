@@ -63,13 +63,6 @@ svg{display:block;flex:none}
 .status i{width:7px;height:7px;border-radius:50%;background:var(--green)}
 .status.closed{color:var(--ink2)}.status.closed i{background:var(--danger)}
 .status span{color:var(--ink3);font-weight:500}
-.facts{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;margin:18px 0 0;padding:12px 0;border-top:1px solid var(--sep);border-bottom:1px solid var(--sep);width:100%;text-align:left}
-.facts::-webkit-scrollbar{display:none}
-.fact{padding:0 12px;display:flex;flex-direction:column;gap:3px;border-left:1px solid var(--sep)}
-.fact:first-child{padding-left:2px;border-left:0}
-.fact small{font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--ink3)}
-.fact b{display:block;font-size:13.5px;line-height:1.3;font-weight:600}
-.fact b svg{width:16px;height:16px;color:var(--ink2)}
 
 /* ============ Busca ============ */
 .search{margin-top:16px}
@@ -352,7 +345,6 @@ body.lock .toast.show{transform:translate(-50%,0)}
     <h1 style="margin-top:12px"><span id="sName">Prime Burguer</span><svg viewBox="0 0 24 24" fill="currentColor" aria-label="Perfil oficial" role="img"><path d="M12 1.5l2.6 1.9 3.2-.1 1 3 2.6 1.9-1 3.1 1 3-2.6 1.9-1 3.1-3.2-.1L12 22.5l-2.6-1.9-3.2.1-1-3.1L2.6 15.7l1-3-1-3.1 2.6-1.9 1-3 3.2.1Z"/><path d="M8 12.2l2.6 2.6L16.2 9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></h1>
     <p class="slogan" id="sSlogan"></p>
     <div id="sStatus"></div>
-    <button class="facts" id="facts" aria-label="Ver informações de entrega e pagamento"></button>
   </div>
 </header>
 
@@ -566,11 +558,6 @@ function renderHeader() {
   $('#waFoot').href = waLink(); $('#waFoot').textContent = `WhatsApp ${L.whatsappTexto || ''}`;
   const st = openState();
   $('#sStatus').innerHTML = st ? `<span class="status${st.open ? '' : ' closed'}"><i></i>${st.open ? 'Aberto agora' : 'Fechado agora'}<span>${st.open ? (st.until ? '· até ' + st.until : '') : (st.next ? '· abre ' + st.next : '')}</span></span>` : '';
-  const facts = [];
-  if (modes.includes('Entrega')) facts.push(['Entrega', I.bike, L.tempo || (feeKnown() ? (L.taxaEntrega ? brl(L.taxaEntrega) : 'Grátis') : 'Taxa a combinar')]);
-  if (modes.includes('Retirada')) facts.push(['Retirada', I.store, 'Sem taxa']);
-  facts.push(['Pagamento', I.card, pays.join(' · ')]);
-  $('#facts').innerHTML = facts.map(([k, ic, v]) => `<span class="fact"><small>${k}</small><b>${esc(v)}</b></span>`).join('');
 }
 
 /* ---------- cardápio ---------- */
@@ -941,7 +928,7 @@ function openInfo() {
   $('#imWa').href = waLink(); $('#imWa').innerHTML = `${I.wa}<span>Falar no WhatsApp ${esc(L.whatsappTexto || '')}</span>`;
   openOv($('#im'));
 }
-$('#infoTop').onclick = openInfo; $('#facts').onclick = openInfo;
+$('#infoTop').onclick = openInfo;
 
 /* ---------- início ---------- */
 seg('#segMode', 'mode', modes, {Entrega:I.bike, Retirada:I.store});
