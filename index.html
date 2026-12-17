@@ -168,6 +168,7 @@ textarea::placeholder,.f::placeholder{color:#7f6f65}
 .arow::-webkit-scrollbar{display:none}
 .ad{flex:none;width:118px;padding:12px 10px 10px;border-radius:20px;background:rgba(247,183,51,.07);border:1px solid rgba(247,183,51,.18);display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
 .ad svg.cd{width:34px;height:34px;color:var(--gold)}
+.ad .un{font-style:normal;font-weight:600;font-size:11px;opacity:.8;margin-left:1px}.ad .unt{font-size:10.5px;line-height:1.2;color:var(--mute)}
 .ad .adi{width:96px;height:56px;object-fit:contain;filter:drop-shadow(0 6px 8px rgba(0,0,0,.45))}
 .ad svg.cd{margin:11px 0}
 .ad b{font-size:14px;line-height:1.15}
@@ -309,7 +310,7 @@ const P = [
   /* doces: só como complemento no carrinho, não aparecem no cardápio */
   {id:'doce-gibi', cat:'doces', addon:true, name:'Gibi', price:1, desc:'Doce'},
   {id:'doce-pacoca', cat:'doces', addon:true, name:'Paçoquinha', price:1, img:'doce-pacoca', desc:'Doce'},
-  {id:'doce-topbel', cat:'doces', addon:true, name:'Top Bel', price:2, desc:'Doce'},
+  {id:'doce-topbel', cat:'doces', addon:true, name:'Top Bel', price:2, img:'doce-topbel', unit:'Valor por unidade', desc:'Marshmallow com chocolate'},
   {id:'doce-suspiro', cat:'doces', addon:true, name:'Suspiro', price:2, desc:'Doce'},
   {id:'doce-variado', cat:'doces', addon:true, name:'Doce variado', price:2, desc:'Pergunte os sabores'}
 ];
@@ -466,7 +467,7 @@ function update(bump) {
 function renderCart() {
   if (!cart.length) { closeOv($('#cm')); return; }
   $('#cartList').innerHTML = cart.map((i, k) => {
-    const p = byId[i.id], extra = [i.opt, i.obs && 'Obs: ' + i.obs].filter(Boolean).map(esc).join(' · ');
+    const p = byId[i.id], extra = [p.addon && brl(p.price) + ' cada', i.opt, i.obs && 'Obs: ' + i.obs].filter(Boolean).map(esc).join(' · ');
     return `<div class="ci"><span class="im">${pic(p)}</span>
       <div><h4>${esc(p.name)}</h4>${extra ? `<small>${extra}</small>` : ''}<span class="p">${brl(p.price * i.qty)}</span></div>
       <div class="step"><button data-k="${k}" data-d="-1" aria-label="Diminuir">${i.qty > 1 ? '−' : TRASH}</button><b>${i.qty}</b><button data-k="${k}" data-d="1" aria-label="Aumentar">+</button></div></div>`;
@@ -475,7 +476,7 @@ function renderCart() {
   $('#addons').innerHTML = main
     ? `<div class="addons"><h5>Que tal um docinho?</h5><p>Complemento para o seu pedido</p><div class="arow">${P.filter(p => p.addon).map(p => {
         const q = qtyOf(p.id);
-        return `<div class="ad">${p.img ? `<img class="adi" src="${src(p.img)}" alt="">` : CANDY}<b>${esc(p.name)}</b><span>${brl(p.price)}</span>${q
+        return `<div class="ad">${p.img ? `<img class="adi" src="${src(p.img)}" alt="">` : CANDY}<b>${esc(p.name)}</b><span>${brl(p.price)}<i class="un">/un.</i></span>${p.unit ? `<small class="unt">${esc(p.unit)}</small>` : ''}${q
           ? `<div class="step"><button data-ad="${p.id}" data-d="-1" aria-label="Tirar ${esc(p.name)}">−</button><b>${q}</b><button data-ad="${p.id}" data-d="1" aria-label="Mais ${esc(p.name)}">+</button></div>`
           : `<button class="addb" data-ad="${p.id}" data-d="1">Adicionar</button>`}</div>`;
       }).join('')}</div></div>`
