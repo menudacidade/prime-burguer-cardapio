@@ -11,10 +11,8 @@
 <meta name="claude:search" content="Cardápio online premium da Prime Burguer, estilo app de iPhone em modo escuro: capa, logo, busca, mais pedidos, categorias fixas no topo, cards de produto, painel de personalização (sabor, retirar ingredientes, observação), carrinho com sugestões de bebida e doces, checkout e envio do pedido pelo WhatsApp com tela de confirmação.">
 <link rel="icon" href="img/avatar.jpg">
 <link rel="apple-touch-icon" href="img/avatar.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/banner.jpg">
+<link rel="preload" as="image" href="img/banner-1200.webp" imagesrcset="img/banner-800.webp 800w, img/banner-1200.webp 1200w" imagesizes="100vw" fetchpriority="high">
+<link rel="preload" as="image" href="img/logo-216.webp">
 <style>
 /* ============ Design system ============ */
 :root{
@@ -332,7 +330,7 @@ body.lock .toast.show{transform:translate(-50%,0)}
 
 <header class="hero">
   <div class="cover">
-    <img id="cover" src="img/banner.jpg" alt="" width="1600" height="462" fetchpriority="high">
+    <img id="cover" src="img/banner-1200.webp" srcset="img/banner-800.webp 800w, img/banner-1200.webp 1200w" sizes="100vw" alt="" width="1200" height="347" fetchpriority="high" decoding="async">
   </div>
   <div class="cover-act">
     <a class="cbtn press" id="waTop" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"></a>
@@ -340,7 +338,7 @@ body.lock .toast.show{transform:translate(-50%,0)}
   </div>
   <div class="store wrap">
     <div class="store-top">
-      <div class="logo"><img id="logo" src="img/avatar.jpg" alt="" width="480" height="480"></div>
+      <div class="logo"><img id="logo" src="img/logo-216.webp" alt="" width="216" height="216"></div>
     </div>
     <h1 style="margin-top:12px"><span id="sName">Prime Burguer</span><svg viewBox="0 0 24 24" fill="currentColor" aria-label="Perfil oficial" role="img"><path d="M12 1.5l2.6 1.9 3.2-.1 1 3 2.6 1.9-1 3.1 1 3-2.6 1.9-1 3.1-3.2-.1L12 22.5l-2.6-1.9-3.2.1-1-3.1L2.6 15.7l1-3-1-3.1 2.6-1.9 1-3 3.2.1Z"/><path d="M8 12.2l2.6 2.6L16.2 9" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></h1>
     <p class="slogan" id="sSlogan"></p>
@@ -474,7 +472,7 @@ const L = D.loja, CATS = D.categorias, P = D.produtos, WA = String(L.whatsapp).r
 const byId = Object.fromEntries(P.map(p => [p.id, p]));
 const catOf = id => CATS.find(c => c.id === id);
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const src = k => `p/${k}.webp`;
+const src = k => `p/${k}.webp`, thumb = k => `p/t/${k}.webp`, chipSrc = k => `p/c/${k}.webp`;
 const brl = n => n.toLocaleString('pt-BR', {style:'currency', currency:'BRL'});
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const norm = s => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
@@ -496,7 +494,7 @@ const I = {
   candy: svg('<rect x="7" y="8" width="10" height="8" rx="4"/><path d="M7 12 3 9v6l4-3ZM17 12l4-3v6l-4-3Z"/>', 1.8),
   wa: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.8 14.2c-.2.7-1.4 1.3-2 1.4-.5 0-1 .3-3.5-.7-3-1.2-4.8-4.2-5-4.4-.1-.2-1.2-1.6-1.2-3s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .7.5l.9 2.2c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.2 1.4 2.5 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.3.7-.2l2.1 1c.3.1.5.2.6.3 0 .2 0 .8-.3 1.5Z"/></svg>'
 };
-const pic = p => p.img ? `<img src="${src(p.img)}" alt="" loading="lazy" decoding="async">` : I.candy;
+const pic = p => p.img ? `<img src="${thumb(p.img)}" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=this.src.replace(/\/[tc]\//,'/')">` : I.candy;
 const waLink = msg => `https://wa.me/${WA}${msg ? '?text=' + encodeURIComponent(msg) : ''}`;
 /* imagem que falhar some em vez de mostrar ícone quebrado */
 document.addEventListener('error', e => { const t = e.target; if (t.tagName === 'IMG' && !t.dataset.f) { t.dataset.f = 1; t.style.opacity = '0'; } }, true);
@@ -552,7 +550,7 @@ function openState() {
 function renderHeader() {
   document.title = `${L.nome} — Cardápio online`;
   $('#sName').textContent = L.nome; $('#sSlogan').textContent = L.slogan || '';
-  $('#logo').src = L.logo; $('#logo').alt = L.nome; $('#cover').src = L.capa;
+  if (L.logo) $('#logo').src = L.logo; $('#logo').alt = L.nome; if (L.capa && !/banner-1200\.webp$/.test(L.capa)) { $('#cover').removeAttribute('srcset'); $('#cover').src = L.capa; }
   $('#waTop').href = waLink(); $('#waTop').innerHTML = I.wa; $('#infoTop').innerHTML = I.info;
   $('#copy').textContent = `© ${new Date().getFullYear()} ${L.nome}`;
   $('#waFoot').href = waLink(); $('#waFoot').textContent = `WhatsApp ${L.whatsappTexto || ''}`;
@@ -565,7 +563,7 @@ const priceHTML = p => p.de ? `<s>${brl(p.de)}</s>${brl(p.price)}` : brl(p.price
 const cardHTML = p => {
   const n = qtyOf(p.id);
   return `<article class="card${p.esgotado ? ' off' : ''}" data-p="${p.id}" tabindex="0" role="button" aria-label="${esc(p.name)}, ${brl(p.price)}${p.esgotado ? ', esgotado' : ''}">
-    <div class="ph">${p.tag ? `<span class="tag">${esc(p.tag)}</span>` : ''}<span class="qb"${n ? '' : ' hidden'}>${n}</span><img src="${src(p.img)}" alt="" loading="lazy" decoding="async"></div>
+    <div class="ph">${p.tag ? `<span class="tag">${esc(p.tag)}</span>` : ''}<span class="qb"${n ? '' : ' hidden'}>${n}</span><img src="${thumb(p.img)}" alt="" loading="lazy" decoding="async" onerror="this.onerror=null;this.src=this.src.replace(/\/[tc]\//,'/')"></div>
     <div class="bd"><h3>${esc(p.name)}</h3><p>${esc(p.desc)}</p>
       <div class="ft"><span class="pr">${priceHTML(p)}</span>${p.esgotado ? '<span class="soldout">Esgotado</span>' : `<button class="add" data-add="${p.id}" aria-label="Adicionar ${esc(p.name)} ao carrinho">${I.plus}</button>`}</div>
     </div></article>`;
@@ -577,7 +575,7 @@ function renderMenu() {
     + CATS.map(c => { const items = menuItems.filter(p => p.cat === c.id); return items.length ? `<section class="sec" id="${c.id}" data-cat aria-labelledby="h-${c.id}"><div class="sh"><h2 id="h-${c.id}">${esc(c.title)}</h2><span>${esc(c.sub || '')}</span></div><div class="grid">${items.map(cardHTML).join('')}</div></section>` : ''; }).join('');
   $$('#menu [data-cat]').forEach(s => spy.observe(s));
 }
-$('#rail').innerHTML = CATS.filter(c => menuItems.some(p => p.cat === c.id)).map(c => `<button class="chip" data-c="${c.id}"><i><img src="${src(c.img)}" alt=""></i>${esc(c.name)}</button>`).join('');
+$('#rail').innerHTML = CATS.filter(c => menuItems.some(p => p.cat === c.id)).map(c => `<button class="chip" data-c="${c.id}"><i><img src="${chipSrc(c.img)}" alt="" width="56" height="56" decoding="async" onerror="this.onerror=null;this.src=this.src.replace(/\/[tc]\//,'/')"></i>${esc(c.name)}</button>`).join('');
 let lockSpy = 0, curCat = null;
 function setCat(id) {
   if (id === curCat) return; curCat = id;
@@ -694,7 +692,7 @@ function openProduct(id, k = null) {
   ed = {p, k, qty:it ? it.qty : 1, opt:it ? it.opt : null, rm:new Set(it?.rm || []), ex:new Set(it?.ex || []), obs:it?.obs || ''};
   const grp = (title, sub, badge, body) => `<div class="grp"><div class="grp-h"><div><h3>${title}</h3>${sub ? `<small>${sub}</small>` : ''}</div>${badge}</div>${body}</div>`;
   const row = (type, name, value, label, extra, on) => `<label class="opt${type === 'checkbox' ? ' cb' : ''}"><input type="${type}" name="${name}" value="${esc(value)}"${on ? ' checked' : ''}><span class="nm">${esc(label)}</span>${extra ? `<span class="ex">${extra}</span>` : ''}<span class="ind">${I.check}</span></label>`;
-  let h = `<div class="pimg">${p.img ? `<img src="${src(p.img)}" alt="${esc(p.name)}">` : `<div class="ph-candy">${I.candy}</div>`}</div>
+  let h = `<div class="pimg">${p.img ? `<img src="${src(p.img)}" alt="${esc(p.name)}" decoding="async" onload="this.style.background=''" style="background:center/contain no-repeat url(${thumb(p.img)})">` : `<div class="ph-candy">${I.candy}</div>`}</div>
     <div class="pinfo"><h2 id="pmName">${esc(p.name)}</h2><div class="pp">${brl(p.price)}${p.de ? `<s>${brl(p.de)}</s>` : ''}${p.unit ? ` <small style="color:var(--ink3);font-size:13px;font-weight:500">· ${esc(p.unit)}</small>` : ''}</div>${p.desc ? `<p>${esc(p.desc)}</p>` : ''}</div>`;
   if (p.opts) h += grp(`Escolha o ${esc(optWord(p))}`, 'Escolha 1', `<span class="pill req" id="optBadge">Obrigatório</span>`, `<div class="list" role="radiogroup">${p.opts.map(o => row('radio', 'opt', o, o, '', o === ed.opt)).join('')}</div>`);
   if (p.remove?.length) h += grp('Retirar ingredientes', 'Sem custo', '<span class="pill">Opcional</span>', `<div class="list">${p.remove.map(r => row('checkbox', 'rm', r, 'Sem ' + r.toLowerCase(), '', ed.rm.has(r))).join('')}</div>`);
@@ -931,6 +929,7 @@ function openInfo() {
 $('#infoTop').onclick = openInfo;
 
 /* ---------- início ---------- */
+if ('serviceWorker' in navigator && location.protocol === 'https:') addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 seg('#segMode', 'mode', modes, {Entrega:I.bike, Retirada:I.store});
 seg('#segPay', 'pay', pays);
 renderHeader(); renderMenu(); update();

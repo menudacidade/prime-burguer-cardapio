@@ -19,12 +19,15 @@ Pelo GitHub: abra `cardapio.js`, clique no lápis, edite e salve ("Commit change
 O site atualiza em cerca de 1 a 2 minutos (o navegador pode levar até 10 minutos para buscar a versão nova).
 
 Fotos novas: envie o arquivo `.webp` (fundo transparente) para a pasta `p/` e use o nome dele em `img`.
+Para o site ficar leve, coloque também uma cópia pequena (até 320 px) em `p/t/` e uma miniatura (112 px) em `p/c/` com o mesmo nome. Sem elas a foto grande é usada no lugar e tudo continua funcionando, só fica mais pesado.
 
 ## Arquivos
 
 - `index.html` — interface completa (layout, carrinho, checkout e envio pelo WhatsApp).
 - `cardapio.js` — dados da loja e do cardápio.
-- `p/` — fotos dos produtos sem fundo.
+- `p/` — fotos dos produtos sem fundo (tamanho grande, usada ao abrir o produto).
+- `p/t/` e `p/c/` — versões leves para os cards e as categorias.
+- `sw.js` — guarda as fotos no celular para o site abrir na hora nas próximas visitas.
 - `img/` — logo (`avatar.jpg`) e capa (`banner.jpg`).
 
 ## Como o pedido funciona

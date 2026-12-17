@@ -28,8 +28,8 @@ window.CARDAPIO = {
     slogan: 'Hambúrgueres artesanais',
     whatsapp: '5542998190475',          // só números, com 55 + DDD
     whatsappTexto: '(42) 99819-0475',
-    logo: 'img/avatar.jpg',
-    capa: 'img/banner.jpg',
+    logo: 'img/logo-216.webp',
+    capa: 'img/banner-1200.webp',
     entrega: true,
     retirada: true,
     taxaEntrega: null,                  // null = "a combinar"; ou um número, ex.: 5
